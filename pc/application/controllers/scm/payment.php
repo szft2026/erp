@@ -319,7 +319,7 @@ class Payment extends CI_Controller {
 		    $data['billNo']  = str_no('FKD');    
 		}
 		
-		$this->mysql_model->get_count('contact',array('id'=>$data['buId']))<1 && str_alert(-1,'请选择供应商，供应商不能为空！'); 
+		$this->mysql_model->get_count('contact',array('id'=>$data['buId'],'type'=>-10))<1 && str_alert(-1,'请选择供应商，供应商不能为空！'); 
 
 		//数据验证
 		foreach ($data['accounts'] as $arr=>$row) {

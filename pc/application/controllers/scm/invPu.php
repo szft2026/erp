@@ -594,7 +594,7 @@ class InvPu extends CI_Controller {
 		} 
 		
  
-		$this->mysql_model->get_count('contact',array('id'=>$data['buId'])) < 1 && str_alert(-1,'购货单位不存在');   
+		$this->mysql_model->get_count('contact',array('id'=>$data['buId'],'type'=>-10)) < 1 && str_alert(-1,'购货单位不存在或不是供应商');   
 		
 		 
 		$system  = $this->common_model->get_option('system');

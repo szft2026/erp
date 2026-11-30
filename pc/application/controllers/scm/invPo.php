@@ -543,7 +543,7 @@ class InvPo extends CI_Controller {
 		}
 		
 		//供应商验证
-		$this->mysql_model->get_count('contact','(id='.intval($data['buId']).')')<1 && str_alert(-1,'供应商不存在'); 
+		$this->mysql_model->get_count('contact','(id='.intval($data['buId']).' and type=-10)')<1 && str_alert(-1,'供应商不存在或不是供应商'); 
 			
 		//商品录入验证
         $storage   = array_column($this->mysql_model->get_results('storage','(disable=0)'),'id');  

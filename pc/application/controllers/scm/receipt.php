@@ -323,7 +323,7 @@ class Receipt extends CI_Controller {
 		    $data['billNo'] = str_no('SKD');    
 		}
 		
-		$this->mysql_model->get_count('contact',array('id'=>$data['buId']))<1 && str_alert(-1,'请选择客户，客户不能为空！'); 
+		$this->mysql_model->get_count('contact',array('id'=>$data['buId'],'type'=>10))<1 && str_alert(-1,'请选择客户，客户不能为空！'); 
 		
 		foreach ($data['accounts'] as $arr=>$row) {
 		    (float)$row['payment'] < 0 && str_alert(-1,'收款金额不能为负数！'); 

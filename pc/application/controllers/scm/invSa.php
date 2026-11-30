@@ -688,7 +688,7 @@ class InvSa extends CI_Controller {
 		}
 		
 		//供应商验证
-		$this->mysql_model->get_count('contact',array('id'=>$data['buId']))<1 && str_alert(-1,'客户不存在'); 
+		$this->mysql_model->get_count('contact',array('id'=>$data['buId'],'type'=>10))<1 && str_alert(-1,'客户不存在或不是客户'); 
 			
 		//商品录入验证
 		$system    = $this->common_model->get_option('system'); 
