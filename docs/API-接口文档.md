@@ -664,20 +664,20 @@ POST /index.php/scm/ori/addExp   → 其他支出（transType 153402）
 | 方法 | HTTP | 参数（必填） | 参数（选填） | 说明 |
 | --- | --- | --- | --- | --- |
 | `index` | GET | — | action | `action=initPo/editPo/initPoList` |
-| `poList` | POST | transType | beginDate, endDate, billNo, buId, page, rows | 列表 |
+| `poList` | POST | — | transType, beginDate, endDate, billNo, buId, page, rows | **不传 transType 返回空列表** |
 | `exportInvPo` | GET | — | 同列表 | 导出 |
-| `add` | POST | postData | — | 新增（billType=PO，transType=150501） |
+| `add` | POST | entries | postData（整包：billNo/billType=PO/transType=150501/buId/billDate/amount/arrears/totalQty/totalAmount） | 单据整体放在 `postData`（JSON 字符串） |
 | `addNew` | GET | — | — | 新增页 |
-| `updateinvPo` | POST | id | — | 编辑页数据 |
-| `update` | POST | postData | — | 保存修改 |
-| `queryDetails` | POST | id | — | 单据详情 |
-| `toPdf` | GET | id | — | 打印 PDF |
-| `delete` | POST | id | — | 删除（已审核需先反审核） |
-| `batchClose` | GET | id | — | 关闭订单 |
-| `batchcheckinvPo` | POST | id | — | 批量审核 |
-| `rsbatchcheckinvPo` | POST | id | — | 批量反审核 |
-| `checkInvPo` | POST | postData | — | 单张审核 |
-| `revsCheckInvPo` | POST | postData | — | 单张反审核 |
+| `updateinvPo` | POST | entries | id | 编辑页数据 |
+| `update` | POST | — | postData | 保存修改（整包 postData） |
+| `queryDetails` | POST | — | id | 单据详情 |
+| `toPdf` | GET | — | id | 打印 PDF |
+| `delete` | POST | — | id | 已审核需先反审核 |
+| `batchClose` | GET | — | id | 关闭订单 |
+| `batchcheckinvPo` | POST | — | id | 批量审核 |
+| `rsbatchcheckinvPo` | POST | — | id | 批量反审核 |
+| `checkInvPo` | POST | entries | postData | 单张审核（整包） |
+| `revsCheckInvPo` | POST | entries | postData | 单张反审核 |
 | `findNearSoEmp` | GET | — | — | 最近业务员 |
 
 ### scm/invPu.php
