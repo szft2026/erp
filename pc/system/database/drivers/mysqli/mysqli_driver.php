@@ -70,20 +70,25 @@ class CI_DB_mysqli_driver extends CI_DB {
 	{
 		// PHP 8.1+ 默认 MYSQLI_REPORT_ERROR|STRICT，会把 SQL 错误抛成异常，CI2 接不住
 		mysqli_report(MYSQLI_REPORT_OFF);
-		if ($this->port != '')
+		$conn = mysqli_init();
+		if ($conn === FALSE)
 		{
-			$conn = @mysqli_connect($this->hostname, $this->username, $this->password, $this->database, $this->port);
+			return FALSE;
 		}
-		else
+		// 5 秒连接超时：连不上时快速失败，避免 Apache 工作进程被拖死（MaxRequestWorkers）
+		@mysqli_options($conn, MYSQLI_OPT_CONNECT_TIMEOUT, 5);
+		$port = ($this->port === '' || $this->port === NULL) ? NULL : (int) $this->port;
+		$ok = @mysqli_real_connect($conn, $this->hostname, $this->username, $this->password, $this->database, $port);
+		if ( ! $ok)
 		{
-			$conn = @mysqli_connect($this->hostname, $this->username, $this->password, $this->database);
+			// 把真实原因打到 stderr（blitz 的「实时输出」能看到），而不是只显示「无法连接数据库」
+			error_log('[db-connect] errno=' . mysqli_connect_errno() . ' err=' . mysqli_connect_error()
+				. ' host=' . $this->hostname . ' port=' . $this->port . ' db=' . $this->database);
+			return FALSE;
 		}
 		// MySQL 8 默认开启 ONLY_FULL_GROUP_BY，老代码的 GROUP BY 写法会报 1055；
 		// 这里按会话降级，避免依赖服务器全局配置。
-		if ($conn)
-		{
-			@mysqli_query($conn, "SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'");
-		}
+		@mysqli_query($conn, "SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'");
 		return $conn;
 	}
 
