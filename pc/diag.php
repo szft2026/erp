@@ -40,6 +40,23 @@ $out = array(
     })),
 );
 
+// 0) 容器出口公网 IP（给数据库白名单用）
+function erp_egress_ip() {
+    $urls = array('https://api.ipify.org', 'https://ifconfig.me/ip', 'https://ipinfo.io/ip');
+    foreach ($urls as $u) {
+        $ctx = stream_context_create(array('http' => array('timeout' => 3, 'ignore_errors' => true)));
+        $ip = @file_get_contents($u, false, $ctx);
+        if ($ip !== false) {
+            $ip = trim($ip);
+            if (preg_match('/^[0-9a-fA-F:.]+$/', $ip)) {
+                return $ip;
+            }
+        }
+    }
+    return 'UNKNOWN';
+}
+$out['egress_ip'] = erp_egress_ip();
+
 // 1) DNS
 $ip = gethostbyname((string) $host);
 $out['resolved_ip'] = ($ip === $host) ? 'DNS_FAIL' : $ip;
